@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To‑Do List App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app" aria-labelledby="app-title">
+    <header class="app-header">
+      <h1 id="app-title">To‑Do List</h1>
+      <p class="subtitle">Add, edit, delete tasks — persisted in <code>localStorage</code>.</p>
+    </header>
+
+    <section class="composer">
+      <form id="task-form" aria-label="Add new task">
+        <input id="task-input" autocomplete="off" placeholder="What needs to be done?" aria-label="Task description" />
+        <button id="add-btn" type="submit" aria-label="Add task">Add</button>
+      </form>
+      <div id="validation" class="validation" aria-live="polite"></div>
+    </section>
+
+    <section class="controls" aria-label="Task filters and actions">
+      <div class="filters" role="tablist" aria-label="Filter tasks">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="active" role="tab" aria-selected="false">Active</button>
+        <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+      </div>
+      <div class="actions">
+        <button id="clear-completed" title="Clear completed tasks">Clear Completed</button>
+        <button id="undo-delete" title="Undo last delete" disabled>Undo</button>
+      </div>
+    </section>
+
+    <section class="list-section">
+      <ul id="task-list" class="task-list" aria-label="Tasks">
+        <!-- tasks rendered here -->
+      </ul>
+      <div id="empty" class="empty">No tasks yet — add one above ✨</div>
+    </section>
+
+    <footer class="app-footer">
+      <small>localStorage key: <code>todo.tasks.v1</code></small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
